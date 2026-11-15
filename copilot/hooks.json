@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "hooks": {
+    "UserPromptSubmit": [
+      { "type": "command", "bash": "$HOME/dotfiles/scripts/tmux-agent-state working copilot", "timeoutSec": 10 }
+    ],
+    "PostToolUse": [
+      { "type": "command", "bash": "$HOME/dotfiles/scripts/tmux-agent-state working copilot", "timeoutSec": 10 }
+    ],
+    "PostToolUseFailure": [
+      { "type": "command", "bash": "$HOME/dotfiles/scripts/tmux-agent-state working copilot", "timeoutSec": 10 }
+    ],
+    "PermissionRequest": [
+      { "type": "command", "bash": "$HOME/dotfiles/scripts/tmux-agent-state blocked copilot", "timeoutSec": 10 }
+    ],
+    "PreToolUse": [
+      {
+        "type": "command",
+        "matcher": "AskUserQuestion|ask_user",
+        "bash": "$HOME/dotfiles/scripts/tmux-agent-state blocked copilot",
+        "timeoutSec": 10
+      }
+    ],
+    "Stop": [
+      { "type": "command", "bash": "$HOME/dotfiles/scripts/tmux-agent-state done copilot", "timeoutSec": 10 }
+    ],
+    "SessionEnd": [
+      { "type": "command", "bash": "$HOME/dotfiles/scripts/tmux-agent-state clear copilot", "timeoutSec": 10 }
+    ]
+  }
+}

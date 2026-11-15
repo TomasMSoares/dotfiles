@@ -79,6 +79,11 @@ else
 	link lazygit "$CONFIG/lazygit"
 fi
 
+echo "Coding agents"
+# Copilot CLI loads every *.json in its hooks folder, so the tmux-agent-state hooks can be linked as-is.
+# (Claude Code's hooks live inside settings.json instead; see the check at the end.)
+link copilot/hooks.json "${COPILOT_HOME:-$HOME/.copilot}/hooks/tmux-agent-state.json"
+
 if [[ "$OSTYPE" != "darwin"* ]]; then
 	echo "Desktop (Hyprland)"
 	link hypr "$CONFIG/hypr"
