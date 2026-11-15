@@ -37,11 +37,11 @@ Tick items off or delete them as they're done.
 - [ ] **`install.sh` doesn't check for the desktop tools**
   The missing-tools list covers terminal tools only. Add a Linux-only list for
   what Hyprland, waybar and the scripts call: `waybar`, `mako`, `awww`, `rofi`,
-  `hyprshot`, `hypridle`, `hyprlock`, `brightnessctl`, `playerctl`,
+  `hyprshot`, `hypridle`, `hyprlock`, `hyprshutdown`, `brightnessctl`, `playerctl`,
   `networkmanager_dmenu`, `rofi-bluetooth`, `yay`, `paccache`.
 
 - [ ] **`~/dotfiles` is hardcoded in three places**
-  `.zshrc` (PATH), `hypr/hyprland.conf` (`env = PATH`) and `claude/hooks.json`.
+  `.zshrc` (PATH), `hypr/hyprland.lua` (`hl.env("PATH", ...)`) and `claude/hooks.json`.
   `install.sh` works out the repo location itself, so cloning anywhere else
   silently breaks these. Either always clone to `~/dotfiles` (and say so in
   `install.sh --help`), or export a `DOTFILES` variable and use it in all three.
