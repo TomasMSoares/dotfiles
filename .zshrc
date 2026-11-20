@@ -39,6 +39,15 @@ alias vi='nvim'
 
 alias lg='lazygit'
 
+# yazi: on quit, cd the shell into the folder yazi was in
+function y() {
+  local tmp="$(mktemp -t yazi-cwd.XXXXXX)" cwd
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [[ -n "$cwd" && "$cwd" != "$PWD" ]] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}
+
 if [[ "$OSTYPE" == "darwin"* ]]; then
   # macOS
   alias l='ls -G'

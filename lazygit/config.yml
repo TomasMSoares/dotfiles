@@ -30,11 +30,13 @@ gui:
       - white
 git:
   # Cycle between renderers with `|` (and `\` in reverse)
-  # First one goes side-by-side only when the diff view is wide enough
+  # Each entry must render differently, otherwise cycling looks like it does nothing
   diffRenderers:
-    - colorArg: always
-      command: delta --{{colorScheme}} --paging=never {{if gt .width 160}}--side-by-side{{end}} -w={{width}}
-    - colorArg: always
+    - name: delta side-by-side
+      colorArg: always
+      command: delta --{{colorScheme}} --paging=never --side-by-side -w={{width}}
+    - name: delta inline
+      colorArg: always
       command: delta --{{colorScheme}} --paging=never
 # Custom keybindings can be added here
 keybinding:

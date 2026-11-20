@@ -6,3 +6,7 @@
 # lazygit runtime state
 lazygit/state.yml
 lazygit/github_pull_requests.json
+
+# yazi packages, fetched from yazi/package.toml by `ya pkg install`
+yazi/flavors/
+yazi/plugins/

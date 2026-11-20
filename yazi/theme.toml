@@ -1,0 +1,5 @@
+# Matches nvim's everforest (dark, medium background). The flavor is pinned in
+# package.toml; `ya pkg install` fetches it into flavors/ (install.sh does this).
+[flavor]
+dark  = "everforest-medium"
+light = "everforest-medium"

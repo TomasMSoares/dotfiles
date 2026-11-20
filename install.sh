@@ -72,6 +72,7 @@ link ghostty "$CONFIG/ghostty"
 link tmux "$CONFIG/tmux"
 link nvim "$CONFIG/nvim"
 link fastfetch "$CONFIG/fastfetch"
+link yazi "$CONFIG/yazi"
 if [[ "$OSTYPE" == "darwin"* ]]; then
 	# lazygit ignores ~/.config on macOS unless XDG_CONFIG_HOME is set
 	link lazygit "${XDG_CONFIG_HOME:-$HOME/Library/Application Support}/lazygit"
@@ -91,6 +92,12 @@ if [[ "$OSTYPE" != "darwin"* ]]; then
 	link mako "$CONFIG/mako"
 fi
 
+if command -v ya >/dev/null && [[ ! -d "$DOTFILES/yazi/flavors" ]]; then
+	echo "Yazi packages"
+	# Flavors and plugins aren't committed; fetch the versions pinned in yazi/package.toml
+	run env YAZI_CONFIG_HOME="$DOTFILES/yazi" ya pkg install
+fi
+
 if $SDDM; then
 	echo "Login screen (sddm, needs sudo)"
 	link sddm/sddm-theme.conf /etc/sddm.conf.d/theme.conf sudo
@@ -105,9 +112,15 @@ fi
 
 # Tools the configs expect (not installed by this script)
 missing=()
-for cmd in zsh git nvim tmux ghostty lazygit delta fzf zoxide wt jq rg fd tree-sitter; do
+for cmd in zsh git nvim tmux ghostty lazygit delta fzf zoxide wt jq rg fd tree-sitter yazi; do
 	command -v "$cmd" >/dev/null || missing+=("$cmd")
 done
+# yazi previews: video, PDF, archive, SVG, and font/HEIC (shown by package name)
+command -v ffmpeg >/dev/null || missing+=(ffmpeg)
+command -v pdftoppm >/dev/null || missing+=(poppler)
+command -v 7zz >/dev/null || command -v 7z >/dev/null || missing+=(7-zip)
+command -v resvg >/dev/null || missing+=(resvg)
+command -v magick >/dev/null || missing+=(imagemagick)
 if [[ "$OSTYPE" == "darwin"* ]]; then
 	# tmux-agent-state notifications (notify-send on Linux)
 	command -v terminal-notifier >/dev/null || missing+=(terminal-notifier)
