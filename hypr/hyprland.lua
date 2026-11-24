@@ -107,6 +107,10 @@ for i = 1, 9 do
     hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
+-- Previous / next workspace (SUPER + h/l is already taken by focus, hence CTRL)
+hl.bind(mainMod .. " + CTRL + h", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + CTRL + l", hl.dsp.focus({ workspace = "e+1" }))
+
 -- Move/resize windows with mouse
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
