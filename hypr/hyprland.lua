@@ -34,7 +34,7 @@ end
 hl.env("GTK_IM_MODULE", "simple")
 hl.env("PATH", prependPath({ home .. "/.local/bin", home .. "/dotfiles/scripts", home .. "/go/bin" }))
 hl.env("MAIL_CLIENT", mailClient)
-hl.env("HYPRSHOT_DIR", home .. "/Pictures/Screenshots")
+hl.env("HYPRSHOT_DIR", home .. "/Media/Pictures/Screenshots")
 
 -- Autostart (runs once, like exec-once)
 local autostart = {
